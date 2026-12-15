@@ -4,278 +4,580 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuying Li | Personal Website</title>
+    <title>Yuying Li | AI Security Researcher, University of Kansas</title>
+    <meta name="description" content="Yuying Li is a Ph.D. student in Computer Science at the University of Kansas, working on generative AI security and forensics, AI misuse, and mobile sensor security.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #1c2433;
+            --muted: #5b6472;
+            --paper: #f7f8fa;
+            --rule: #dfe3e9;
+            --petrol: #24566b;
+            --signal: #c98a00;
+            --serif: "Newsreader", Georgia, "Times New Roman", serif;
+            --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
         body {
             margin: 0;
-            padding: 0;
-            font-family: 'Roboto', sans-serif;
-            background: #f8f8f8;
-            color: #333;
-            line-height: 1.8;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Sidebar for desktop */
-        .sidebar {
-            width: 300px;
-            background: #f4ede4;
-            color: #333;
-            padding: 30px 20px;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .sidebar img {
-            width: 80%; /* 默认宽度适合桌面端 */
-            height: auto; /* 自动调整高度以保持比例 */
-            aspect-ratio: 1 / 1; /* 强制为正方形比例 */
-            border-radius: 10px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .sidebar h1 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            color: #2b4f5c;
-            text-align: center;
-        }
-
-        .sidebar p {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
             font-size: 1rem;
-            margin: 5px 0;
-            text-align: center;
+            line-height: 1.6;
         }
 
-        .sidebar .contact {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 0.9rem;
+        a {
+            color: var(--petrol);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
         }
 
-        .sidebar .contact a {
-            color: #2b4f5c;
-            text-decoration: none;
+        a:hover { text-decoration-thickness: 2px; }
+
+        a:focus-visible,
+        .button:focus-visible {
+            outline: 2px solid var(--signal);
+            outline-offset: 3px;
+            border-radius: 2px;
         }
 
-        .sidebar .contact a:hover {
-            text-decoration: underline;
-        }
-
-        .resume-button {
-            display: block;
-            text-align: center;
-            margin-top: 15px;
-            padding: 10px 20px;
-            background: #2b4f5c;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            border-radius: 5px;
-            text-decoration: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: background 0.3s ease;
-        }
-
-        .resume-button:hover {
-            background: #204a4a;
-        }
-
-        /* Main content */
-        .content-wrapper {
-            margin-left: 320px;
-            padding: 40px 20px;
-            max-width: 1200px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .content {
-            width: 90%;
-            max-width: 900px;
+        .page {
+            max-width: 1040px;
             margin: 0 auto;
+            padding: 0 32px;
         }
 
-        section {
-            margin-bottom: 40px;
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        /* ---------- Hero ---------- */
+        .hero {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 64px;
+            align-items: center;
+            padding: 96px 0 80px;
         }
 
-        section h2 {
+        /* Portrait framed like a detector's bounding box */
+        .frame {
+            position: relative;
+            width: 260px;
+            aspect-ratio: 4 / 5;
+        }
+
+        .frame img {
+            position: absolute;
+            inset: 14px;
+            width: calc(100% - 28px);
+            height: calc(100% - 28px);
+            object-fit: cover;
+            background: #e6e9ee;
+        }
+
+        .corner {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-color: var(--signal);
+            border-style: solid;
+            border-width: 0;
+        }
+
+        .corner.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+        .corner.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+        .corner.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+        .corner.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+        .tag {
+            position: absolute;
+            left: 0;
+            bottom: -30px;
+            font-size: 0.75rem;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            background: var(--signal);
+            padding: 2px 8px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .corner { animation: lock-on 700ms cubic-bezier(.2, .7, .2, 1) both; }
+            .corner.tl { --dx: -14px; --dy: -14px; }
+            .corner.tr { --dx: 14px; --dy: -14px; }
+            .corner.bl { --dx: -14px; --dy: 14px; }
+            .corner.br { --dx: 14px; --dy: 14px; }
+            .tag { animation: tag-in 300ms ease-out 650ms both; }
+
+            @keyframes lock-on {
+                from { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+                to { opacity: 1; transform: translate(0, 0); }
+            }
+
+            @keyframes tag-in {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(3rem, 7vw, 5.25rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin: 0 0 20px;
+        }
+
+        .role {
+            font-size: 1.0625rem;
+            color: var(--muted);
+            margin: 0 0 24px;
+        }
+
+        .statement {
+            font-family: var(--serif);
+            font-size: 1.375rem;
+            line-height: 1.45;
+            max-width: 34em;
+            margin: 0 0 32px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+            font-size: 0.9375rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--petrol);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .button:hover { background: #1b4354; }
+
+        /* ---------- Sections ---------- */
+        .section {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 64px;
+            padding: 56px 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .section > h2 {
+            font-family: var(--serif);
+            font-weight: 500;
             font-size: 1.5rem;
-            color: #2b4f5c;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e1d9cd;
-            padding-bottom: 5px;
+            line-height: 1.3;
+            margin: 0;
         }
 
-        ul {
-            list-style-type: circle;
-            padding-left: 20px;
+        .section-body { max-width: 680px; }
+
+        .section-body p { margin: 0 0 16px; }
+
+        .plain-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
         }
 
-        ul li {
-            margin-bottom: 10px;
+        /* News: dated, so a date column earns its place */
+        .news li {
+            display: grid;
+            grid-template-columns: 88px 1fr;
+            gap: 16px;
+            padding: 10px 0;
+        }
+
+        .news time {
+            color: var(--muted);
+            font-size: 0.9375rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Publications */
+        .pubs li { padding: 0 0 28px; }
+
+        .pubs li:last-child { padding-bottom: 0; }
+
+        .pub-title {
+            font-family: var(--serif);
+            font-size: 1.1875rem;
+            line-height: 1.4;
+            font-weight: 500;
+            margin: 0 0 6px;
+        }
+
+        .pub-authors {
+            margin: 0 0 6px;
+            color: var(--muted);
+            font-size: 0.9375rem;
+        }
+
+        .pub-authors strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .pub-venue {
+            margin: 0;
+            font-size: 0.9375rem;
+        }
+
+        .venue {
+            font-weight: 600;
+            color: var(--petrol);
+        }
+
+        .note { color: var(--muted); }
+
+        /* Entries: experience, projects, research */
+        .entry { padding: 0 0 28px; }
+
+        .entry:last-child { padding-bottom: 0; }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .entry h3 {
+            font-size: 1.0625rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .entry .when {
+            color: var(--muted);
+            font-size: 0.9375rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .entry .where {
+            margin: 2px 0 8px;
+            color: var(--muted);
+            font-size: 0.9375rem;
+        }
+
+        .entry ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .entry li { margin-bottom: 6px; }
+
+        .entry li::marker { color: var(--signal); }
+
+        .interests li {
+            padding: 8px 0;
+        }
+
+        .interests strong { font-weight: 600; }
+
+        .compact li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 6px 0;
+        }
+
+        .compact span:last-child {
+            color: var(--muted);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
 
         footer {
-            text-align: center;
-            margin-top: 40px;
-            font-size: 0.9rem;
-            color: #555;
+            border-top: 1px solid var(--rule);
+            padding: 32px 0 48px;
+            color: var(--muted);
+            font-size: 0.875rem;
         }
 
-        footer a {
-            color: #2b4f5c;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive design */
-        @media (max-width: 768px) {
-            .sidebar {
-                position: static;
-                width: 100%;
-                height: auto;
-                box-shadow: none;
-                padding: 20px 10px;
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding: 56px 0 64px;
             }
 
-            .sidebar img {
-                width: 50%;
-                aspect-ratio: 1 / 1;
-                /* 调整为适合平板的大小 */
-                margin: 0 auto;
-            }
+            .frame { width: 200px; }
 
-            .content-wrapper {
-                margin-left: 0;
-                padding: 20px 10px;
-            }
-
-            .content {
-                width: 100%;
-            }
-
-            .resume-button {
-                padding: 10px;
-                font-size: 0.9rem;
+            .section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 44px 0;
             }
         }
 
         @media (max-width: 480px) {
-            .sidebar img {
-                width: 40%;
-                /* 为超小屏设备缩小图片 */
-                aspect-ratio: 1 / 1;
-                margin: 0 auto;
-                /* 确保居中 */
+            .page { padding: 0 20px; }
+
+            .statement { font-size: 1.1875rem; }
+
+            .news li {
+                grid-template-columns: 1fr;
+                gap: 2px;
             }
 
-            .sidebar h1 {
-                font-size: 1.5rem;
-                margin-top: 10px;
-            }
-
-            .resume-button {
-                padding: 8px;
-                font-size: 0.8rem;
-                margin-top: 10px;
-            }
-
-            section h2 {
-                font-size: 1.2rem;
-            }
-
-            .sidebar .contact p {
-                font-size: 0.8rem;
-                /* 调整文字大小 */
+            .compact li {
+                flex-direction: column;
+                gap: 0;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="sidebar">
-        <img src="images/profile.jpg" alt="Yuying's Profile Picture">
-        <h1>Yuying Li</h1>
-        <p>Ph.D. Student in Computer Science</p>
-        <p>University of Kansas</p>
-        <a class="resume-button" href="resume/yuying_resume.pdf" target="_blank">View Resume</a>
-        <div class="contact">
-            <p>📍 Lawrence, KS</p>
-            <p>📧 <a href="mailto:yuyingli@ku.edu">yuyingli@ku.edu</a></p>
-            <p>🔗 <a href="https://www.linkedin.com/in/yuying-li-706909237/" target="_blank">LinkedIn Profile</a></p>
-        </div>
-    </div>
+    <div class="page">
 
-    <div class="content-wrapper">
-        <div class="content">
+        <header class="hero">
+            <div class="frame" aria-hidden="false">
+                <img src="images/profile.jpg" alt="Portrait of Yuying Li">
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+                <span class="tag" aria-hidden="true">real, 99.7%</span>
+            </div>
 
-            <!-- <section id="video">
-                <h2>ITEC 746 Final Project Presentation</h2>
-                <video controls width="100%" style="max-width:800px; margin:0 auto; display:block;">
-                    <source src="Database - Google Slides - Google Chrome 2025-05-05 00-02-27.mp4" type="video/mp4">
-                    <a href="Database - Google Slides - Google Chrome 2025-05-05 00-02-27.mp4" target="_blank">Click Here for
-                        Video</a>
-                </video>
-            </section> -->
+            <div>
+                <h1>Yuying Li</h1>
+                <p class="role">Ph.D. student in Computer Science, University of Kansas</p>
+                <p class="statement">I study how generative AI can be misused and how to catch it: detecting AI-generated
+                    images and video, testing the safety of generative platforms, and finding side channels in the
+                    sensors of everyday devices.</p>
+                <div class="links">
+                    <a class="button" href="resume/yuying_resume.pdf" target="_blank" rel="noopener">View CV</a>
+                    <a href="mailto:yuyingli@ku.edu">yuyingli@ku.edu</a>
+                    <a href="https://www.linkedin.com/in/yuying-li-706909237/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+        </header>
 
+        <main>
 
-            <section>
-                <h2>About Me</h2>
-                <p>Hi! I am a Ph.D. student at the University of Kansas, advised by Prof. Bo Luo and Prof. Fengjun Li.
-                    My research focuses on Cybersecurity and AI, including Adversarial Machine Learning,
-                    Privacy-preserving AI, and Responsible AI.</p>
+            <section class="section" id="about">
+                <h2>About</h2>
+                <div class="section-body">
+                    <p>I am a Ph.D. student at the University of Kansas, advised by
+                        Prof.&nbsp;Bo&nbsp;Luo and Prof.&nbsp;Fengjun&nbsp;Li. My research sits where security meets
+                        AI: the forensics of AI-generated media, the misuse of large language models, and attacks
+                        that turn mobile sensors into covert channels.</p>
+                    <p>Alongside research, I build AI-driven security automation in industry. As an AI Security
+                        Intern at JE Dunn, I develop LLM agents that triage and remediate endpoint and identity
+                        alerts for the security operations team.</p>
+                </div>
             </section>
 
-            <section>
-                <h2>Education</h2>
-                <ul>
-                    <li><strong>Ph.D. in Computer Science</strong>, University of Kansas (2023 – Present)</li>
-                    <li><strong>Bachelor in Computer Science</strong>, University of Kansas (2019 – 2023)</li>
-                </ul>
+            <section class="section" id="news">
+                <h2>News</h2>
+                <div class="section-body">
+                    <ul class="plain-list news">
+                        <li><time datetime="2026-12">Dec 2026</time><span>Presented <em>Seeing Is No Longer
+                                    Believing</em> at ACSAC 2026 in Los Angeles.</span></li>
+                        <li><time datetime="2026">2026</time><span><em>Side Meets Covert Channels</em> was accepted
+                                to ICICS 2026.</span></li>
+                        <li><time datetime="2026">2026</time><span>Received the GEA Travel Grant from the
+                                University of Kansas.</span></li>
+                        <li><time datetime="2026-05">May 2026</time><span>Joined JE Dunn as an AI Security
+                                Intern.</span></li>
+                        <li><time datetime="2024-09">Sep 2024</time><span>Presented <em>The Adversarial AI-Art</em>
+                                at ESORICS 2024 in Bydgoszcz, Poland.</span></li>
+                    </ul>
+                </div>
             </section>
 
-            <section>
+            <section class="section" id="publications">
                 <h2>Publications</h2>
-                <ul>
-                    <li><strong>Yuying Li</strong>, Zeyan Liu, Junyi Zhao, Liangqin Ren, Fengjun Li, Jiebo Luo, Bo Luo.
-                        <em>"The Adversarial AI-Art: Understanding, Generation, Detection, and Benchmarking."</em>
-                        In European Symposium on Research in Computer Security (ESORICS), 2024. (Acceptance rate: 16%)
-                    </li>
-                </ul>
+                <div class="section-body">
+                    <ul class="plain-list pubs">
+                        <li>
+                            <p class="pub-title">Seeing Is No Longer Believing: A Security and Forensic Evaluation
+                                of Generative Video Platforms</p>
+                            <p class="pub-authors">Becky Qiaoling Lin, <strong>Yuying Li</strong>, Fengjun Li, Bo Luo
+                            </p>
+                            <p class="pub-venue"><span class="venue">ACSAC 2026</span>, Annual Computer Security
+                                Applications Conference. <span class="note">Presenter.</span></p>
+                        </li>
+                        <li>
+                            <p class="pub-title">Side Meets Covert Channels: A Practical Fully Sensor-Driven Attack
+                                Chain</p>
+                            <p class="pub-authors">Ye Wang, <strong>Yuying Li</strong>, Bo Luo, Fengjun Li</p>
+                            <p class="pub-venue"><span class="venue">ICICS 2026</span>, International Conference on
+                                Information and Communications Security.</p>
+                        </li>
+                        <li>
+                            <p class="pub-title">The Adversarial AI-Art: Understanding, Generation, Detection, and
+                                Benchmarking</p>
+                            <p class="pub-authors"><strong>Yuying Li</strong>, Zeyan Liu, Junyi Zhao, Liangqin Ren,
+                                Fengjun Li, Jiebo Luo, Bo Luo</p>
+                            <p class="pub-venue"><span class="venue">ESORICS 2024</span>, European Symposium on
+                                Research in Computer Security. <span class="note">Acceptance rate 16%.
+                                    Presenter.</span></p>
+                        </li>
+                        <li>
+                            <p class="pub-title">The Discovery and Analysis of a ChatGPT-powered Predatory Publishing
+                                Ecosystem</p>
+                            <p class="pub-authors"><strong>Yuying Li</strong>, Zeyan Liu, Wanting Shan, Hanjia Lyu,
+                                Fengjun Li, Jiebo Luo, Bo Luo</p>
+                            <p class="pub-venue"><span class="note">Under review.</span></p>
+                        </li>
+                    </ul>
+                </div>
             </section>
 
-            <section>
-                <h2>Research Interests</h2>
-                <ul>
-                    <li>Security in AI/ML: Adversarial Machine Learning, Generative AI Security, Privacy-preserving
-                        Machine Learning</li>
-                    <li>Responsible AI: AI Misinformation and Misusage, Usable Security of AI Systems</li>
-                    <li>Advancing AI Applications: Improving Generative Models, Developing Multimodal AI Systems</li>
-                </ul>
+            <section class="section" id="research">
+                <h2>Research interests</h2>
+                <div class="section-body">
+                    <ul class="plain-list interests">
+                        <li><strong>Generative AI security and forensics.</strong> Detecting AI-generated images
+                            and video, and evaluating the safety and privacy of generative platforms.</li>
+                        <li><strong>Responsible AI.</strong> How LLMs are misused, from AI-written predatory
+                            publishing to manipulated scholarly profiles.</li>
+                        <li><strong>Systems and mobile security.</strong> Side channels and covert channels built
+                            from smartphone sensors.</li>
+                        <li><strong>AI for security operations.</strong> LLM agents that triage and respond to
+                            security alerts.</li>
+                    </ul>
+                </div>
             </section>
 
-            <footer>
-                <p>© 2024 Yuying Li | Contact me: <a href="mailto:yuyingli@ku.edu">yuyingli@ku.edu</a></p>
-            </footer>
-        </div>
+            <section class="section" id="ongoing">
+                <h2>Ongoing work</h2>
+                <div class="section-body">
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>LLM agents in online discourse: Grok on X</h3>
+                            <span class="when">2026</span>
+                        </div>
+                        <p class="where">How human discussion changes after an AI agent joins the conversation.</p>
+                        <ul>
+                            <li>Built a pipeline that collects full X conversation threads involving Grok, and
+                                validated findings against about 12,000 Grok replies.</li>
+                        </ul>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>Scholar profile mills</h3>
+                            <span class="when">2025 – 2026</span>
+                        </div>
+                        <p class="where">Under review.</p>
+                        <ul>
+                            <li>Profile-level h-index and i10-index analysis, counterfactual citation-removal
+                                experiments, BERTopic topic modeling, and cluster-robust logistic regression.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="experience">
+                <h2>Experience</h2>
+                <div class="section-body">
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>AI Security Intern</h3>
+                            <span class="when">May 2026 – present</span>
+                        </div>
+                        <p class="where">JE Dunn Construction, Kansas City, MO</p>
+                        <ul>
+                            <li>Built LLM-powered Torq AI agents that summarize Microsoft Defender XDR alerts,
+                                classify them as true or false positives, and open cases with analyst-ready notes.
+                            </li>
+                            <li>Automated identity hygiene through the Microsoft Graph API, reviewing 1,493 Entra ID
+                                app registrations with approval-gated remediation.</li>
+                            <li>Building an endpoint exposure app on Cribl.Cloud for the security team.</li>
+                        </ul>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>Graduate Research Assistant</h3>
+                            <span class="when">May 2026 – present</span>
+                        </div>
+                        <p class="where">University of Kansas</p>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>Graduate Teaching Assistant</h3>
+                            <span class="when">Aug 2023 – May 2026</span>
+                        </div>
+                        <p class="where">University of Kansas</p>
+                        <ul>
+                            <li>EECS 678 Operating Systems, three semesters; EECS 565 Information and Computer
+                                Security, three semesters.</li>
+                            <li>2024 GenCyber Summer Camp for Teachers and the MVI Summer Project.</li>
+                        </ul>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>Investment IT Team Intern</h3>
+                            <span class="when">Jul 2022 – May 2023</span>
+                        </div>
+                        <p class="where">Security Benefit, Topeka, KS</p>
+                        <ul>
+                            <li>Designed and built an Angular web application for managing delegated signature
+                                authorizations in real time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="education">
+                <h2>Education</h2>
+                <div class="section-body">
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>Ph.D. in Computer Science</h3>
+                            <span class="when">2023 – expected 2028</span>
+                        </div>
+                        <p class="where">University of Kansas</p>
+                    </div>
+                    <div class="entry">
+                        <div class="entry-head">
+                            <h3>B.S. in Computer Science</h3>
+                            <span class="when">2019 – 2023</span>
+                        </div>
+                        <p class="where">University of Kansas. Cybersecurity Certificate, Business minor.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="awards">
+                <h2>Awards and service</h2>
+                <div class="section-body">
+                    <ul class="plain-list compact">
+                        <li><span>GEA Travel Grant, University of Kansas</span><span>2026</span></li>
+                        <li><span>EECS Robb Award, University of Kansas</span><span>2024</span></li>
+                        <li><span>Graduate Scholarly Presentation Travel Award, University of Kansas</span><span>2024</span></li>
+                        <li><span>Student Volunteer, ACM CCS, Salt Lake City</span><span>2024</span></li>
+                        <li><span>Rock Chalk Scholarship, University of Kansas</span><span>2019 – 2023</span></li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            © 2026 Yuying Li. <a href="mailto:yuyingli@ku.edu">yuyingli@ku.edu</a>
+        </footer>
+
     </div>
 </body>
 
